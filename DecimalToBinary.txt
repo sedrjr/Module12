@@ -1,0 +1,35 @@
+public class DecimalToBinary {
+
+    public static String decimalToBinaryRecursive(int decimal) {
+        if (decimal == 0) {
+            return "0";
+        } else if (decimal == 1) {
+            return "1";
+        } else {
+            return decimalToBinaryRecursive(decimal / 2) + (decimal % 2);
+        }
+    }
+
+    public static String decimalToBinaryIterative(int decimal) {
+        if (decimal == 0) {
+            return "0";
+        }
+        StringBuilder binary = new StringBuilder();
+        while (decimal > 0) {
+            binary.insert(0, decimal % 2);
+            decimal /= 2;
+        }
+        return binary.toString();
+    }
+
+    public static void main(String[] args) {
+        int decimalNumber = 13;
+
+        System.out.println("Decimal " + decimalNumber + " to Binary (Recursive): " + decimalToBinaryRecursive(decimalNumber));
+        System.out.println("Decimal " + decimalNumber + " to Binary (Iterative): " + decimalToBinaryIterative(decimalNumber));
+
+        int fibNum = 7;
+        System.out.println("Fibonacci(" + fibNum + ") (Recursive): " + Fibonacci.fibonacciRecursive(fibNum));
+        System.out.println("Fibonacci(" + fibNum + ") (Iterative): " + Fibonacci.fibonacciIterative(fibNum));
+    }
+}
